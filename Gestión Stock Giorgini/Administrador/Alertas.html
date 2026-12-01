@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alertas — Giorgini</title>
+  <link rel="stylesheet" href="../Estilos/Topbar.css" />
+  <link rel="stylesheet" href="../Estilos/Alertas.css" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="../Imagenes/Logo Giorgini.jpg" alt="Giorgini" class="logo-img" />
+      </div>
+      <nav class="sidebar-nav">
+        <a href="Inicio.html" class="nav-item"><span class="nav-icon">🏠</span><span>Inicio</span></a>
+        <a href="MateriaPrima.html" class="nav-item"><span class="nav-icon">🌾</span><span>Materia Prima e
+            Insumos</span></a>
+        <a href="Movimientos.html" class="nav-item"><span class="nav-icon">📦</span><span>Movimientos</span></a>
+        <a href="Proveedores.html" class="nav-item"><span class="nav-icon">🤝</span><span>Proveedores</span></a>
+        <a href="Produccion.html" class="nav-item"><span class="nav-icon">🍞</span><span>Producción</span></a>
+        <a href="Reportes.html" class="nav-item"><span class="nav-icon">📊</span><span>Reportes</span></a>
+        <a href="Alertas.html" class="nav-item active"><span class="nav-icon">🔔</span><span>Alertas</span><span
+            class="badge-nav" id="badge-total">—</span></a>
+      </nav>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle">☰</button>
+          <div>
+            <div class="topbar-title">Alertas</div>
+            <div class="topbar-sub" id="alertas-sub">Cargando alertas...</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <a href="Alertas.html" class="notif-btn">🔔<span class="notif-badge" id="badge-notif">—</span></a>
+          <div class="user-chip" id="userChip">
+            <img src="../Imagenes/Logo Giorgini.jpg" alt="Logo" class="user-chip-img" />
+            <div>
+              <div class="user-chip-name">Encargado</div>
+              <div class="user-chip-role">Depósito Central</div>
+            </div>
+            <span class="user-chip-arrow">▾</span>
+            <div class="user-dropdown" id="userDropdown">
+              <a href="../index.html" class="user-dropdown-item"><span>🔄</span> Cambiar cuenta</a>
+              <a href="../index.html" class="user-dropdown-item logout"><span>🚪</span> Cerrar sesión</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>Alertas</h1>
+            <p>Notificaciones de stock bajo, vencimientos y pérdidas</p>
+          </div>
+          <button id="btn-quitar-filtro"
+            class="btn-quitar-filtro"
+            onmouseover="this.style.background='#6B3A2A'; this.style.color='white';"
+            onmouseout="this.style.background='white'; this.style.color='#6B3A2A';" onclick="quitarFiltroTarjetas()">✕
+            Ver todas</button>
+        </div>
+
+        <!-- Resumen rápido -->
+        <div class="resumen-grid">
+          <div class="card resumen-card-critico" id="card-critico"
+            onclick="onTarjetaClick('critica')">
+            <div class="resumen-card-contenido">
+              <span class="resumen-icono">🚨</span>
+              <div>
+                <div class="resumen-label">Stock crítico</div>
+                <div id="count-critico" class="resumen-count-critico">—</div>
+              </div>
+            </div>
+          </div>
+          <div class="card resumen-card-vence" id="card-vence"
+            onclick="onTarjetaClick('vence')">
+            <div class="resumen-card-contenido">
+              <span class="resumen-icono">⏰</span>
+              <div>
+                <div class="resumen-label">Por vencer (7 días)</div>
+                <div id="count-vence" class="resumen-count-vence">—</div>
+              </div>
+            </div>
+          </div>
+          <div class="card resumen-card-bajo" id="card-bajo"
+            onclick="onTarjetaClick('bajo')">
+            <div class="resumen-card-contenido">
+              <span class="resumen-icono">⚠️</span>
+              <div>
+                <div class="resumen-label">Stock bajo</div>
+                <div id="count-bajo" class="resumen-count-bajo">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Alertas críticas -->
+        <div class="card" id="seccion-criticas">
+          <div class="card-title titulo-critico">🚨 Críticas</div>
+          <div id="lista-criticas">
+            <div class="texto-cargando">Cargando...</div>
+          </div>
+        </div>
+
+        <!-- Próximos vencimientos -->
+        <div class="card" id="seccion-vencimientos">
+          <div class="card-title titulo-vence">⏰ Próximos vencimientos</div>
+          <div id="lista-vencimientos">
+            <div class="texto-cargando">Cargando...</div>
+          </div>
+        </div>
+
+        <!-- Stock bajo -->
+        <div class="card" id="seccion-bajo">
+          <div class="card-title titulo-bajo">⚠️ Stock bajo
+          </div>
+          <div id="lista-bajo">
+            <div class="texto-cargando">Cargando...</div>
+          </div>
+        </div>
+
+        <footer class="page-footer">
+          <span>© 2026 Giorgini Panetteria. Todos los derechos reservados.</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: preguntar descarga Excel/PDF -->
+  <div id="modal-descarga-alerta"
+    class="modal-fondo">
+    <div
+      class="modal-descarga-caja">
+      <div class="modal-descarga-icono">⬇️</div>
+      <div class="modal-descarga-titulo">¿Descargar estas
+        alertas?</div>
+      <div class="modal-descarga-sub">Elegí el formato que prefieras</div>
+
+      <div class="descarga-opciones">
+        <button id="btn-descarga-excel"
+          class="btn-descarga-excel"
+          onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'">
+          📊 Descargar Excel
+        </button>
+        <button id="btn-descarga-pdf"
+          class="btn-descarga-pdf"
+          onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'">
+          📄 Descargar PDF
+        </button>
+      </div>
+
+      <button
+        class="btn-descarga-cancelar"
+        onmouseover="this.style.color='#333'" onmouseout="this.style.color='var(--text-muted)'"
+        onclick="document.getElementById('modal-descarga-alerta').style.display='none'">
+        No, gracias
+      </button>
+    </div>
+  </div>
+
+  <script src="../Scripts/Alertas.js"></script>
+  <script src="../Scripts/Sidebar.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Producción — Giorgini</title>
+  <link rel="stylesheet" href="../Estilos/Topbar.css" />
+  <link rel="stylesheet" href="../Estilos/Produccion.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="../Imagenes/Logo Giorgini.jpg" alt="Giorgini" class="logo-img" />
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="Inicio.html" class="nav-item">
+          <span class="nav-icon">🏠</span>
+          <span>Inicio</span>
+        </a>
+        <a href="MateriaPrima.html" class="nav-item">
+          <span class="nav-icon">🌾</span>
+          <span>Materia Prima e Insumos</span>
+        </a>
+        <a href="Movimientos.html" class="nav-item">
+          <span class="nav-icon">📦</span>
+          <span>Movimientos</span>
+        </a>
+        <a href="Proveedores.html" class="nav-item">
+          <span class="nav-icon">🤝</span>
+          <span>Proveedores</span>
+        </a>
+        <a href="Produccion.html" class="nav-item active">
+          <span class="nav-icon">🍞</span>
+          <span>Producción</span>
+        </a>
+        <a href="Reportes.html" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span>Reportes</span>
+        </a>
+        <a href="Alertas.html" class="nav-item">
+          <span class="nav-icon">🔔</span>
+          <span>Alertas</span>
+          <span class="badge-nav">7</span>
+        </a>
+      </nav>
+
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-wrapper">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle">☰</button>
+          <div>
+            <div class="topbar-title">Producción</div>
+            <div class="topbar-sub">Registro de producción diaria</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <a href="Alertas.html" class="notif-btn">
+            🔔
+            <span class="notif-badge">7</span>
+          </a>
+          <div class="user-chip" id="userChip">
+            <img src="../Imagenes/Logo Giorgini.jpg" alt="Logo" class="user-chip-img" />
+            <div>
+              <div class="user-chip-name">Encargado</div>
+              <div class="user-chip-role">Depósito Central</div>
+            </div>
+            <span class="user-chip-arrow">▾</span>
+
+            <!-- DROPDOWN -->
+            <div class="user-dropdown" id="userDropdown">
+              <a href="../index.html" class="user-dropdown-item">
+                <span>🔄</span> Cambiar cuenta
+              </a>
+              <a href="../index.html" class="user-dropdown-item logout">
+                <span>🚪</span> Cerrar sesión
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENTIDO -->
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>Producción</h1>
+            <p>Control de producción diaria por turno</p>
+          </div>
+          <button class="btn btn-primary" onclick="document.getElementById('modal-prod').style.display='flex'">+
+            Registrar producción</button>
+        </div>
+
+        <!-- Métricas del día -->
+        <div class="metricas-grid">
+          <div class="card metrica-card">
+            <div class="metrica-icono">🧁</div>
+            <div class="metrica-valor">122</div>
+            <div class="metrica-label">Total unidades hoy</div>
+          </div>
+          <div class="card metrica-card">
+            <div class="metrica-icono">🥖</div>
+            <div class="metrica-valor-pan">50</div>
+            <div class="metrica-label">Pan francés</div>
+          </div>
+          <div class="card metrica-card">
+            <div class="metrica-icono">🧇</div>
+            <div class="metrica-valor-facturas">32</div>
+            <div class="metrica-label">Facturas</div>
+          </div>
+          <div class="card metrica-card">
+            <div class="metrica-icono">🥐</div>
+            <div class="metrica-valor-medialunas">40</div>
+            <div class="metrica-label">Medialunas</div>
+          </div>
+        </div>
+
+        <!-- Tabla producción -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Registro de producción</div>
+            <div class="grupo-botones">
+              <input type="date" value="2025-04-24" class="produccion-fecha" />
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Turno</th>
+                  <th>Cantidad</th>
+                  <th>Operario</th>
+                  <th>Materia prima usada</th>
+                  <th>Hora</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>🥖 Pan francés</strong></td>
+                  <td>Mañana</td>
+                  <td>50 u</td>
+                  <td>Jaz</td>
+                  <td>Harina 000: 10 kg, Levadura: 0.5 kg</td>
+                  <td>06:30</td>
+                </tr>
+                <tr>
+                  <td><strong>🧇 Facturas</strong></td>
+                  <td>Mañana</td>
+                  <td>32 u</td>
+                  <td>Jaz</td>
+                  <td>Harina 000: 6 kg, Manteca: 2 kg</td>
+                  <td>07:00</td>
+                </tr>
+                <tr>
+                  <td><strong>🥐 Medialunas</strong></td>
+                  <td>Tarde</td>
+                  <td>40 u</td>
+                  <td>Majo</td>
+                  <td>Harina 000: 8 kg, Manteca: 3 kg, Huevos: 12 u</td>
+                  <td>14:00</td>
+                </tr>
+                <tr>
+                  <td><strong>🍞 Pan lactal</strong></td>
+                  <td>Tarde</td>
+                  <td>20 u</td>
+                  <td>Majo</td>
+                  <td>Harina 000: 5 kg, Leche: 2 L</td>
+                  <td>15:30</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <footer class="page-footer">
+          <span>© 2026 Giorgini Panetteria. Todos los derechos reservados.</span>
+          <a href="#">¿Necesitás ayuda? 💬</a>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL PRODUCCIÓN -->
+  <div id="modal-prod"
+    class="modal-fondo">
+    <div
+      class="modal-caja">
+      <div class="modal-encabezado">
+        <h2 class="modal-titulo">Registrar producción</h2>
+        <button onclick="document.getElementById('modal-prod').style.display='none'"
+          class="modal-cerrar">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Producto</label><select>
+            <option>Pan francés</option>
+            <option>Facturas</option>
+            <option>Medialunas</option>
+            <option>Pan lactal</option>
+            <option>Otro</option>
+          </select></div>
+        <div class="form-group"><label>Turno</label><select>
+            <option>Mañana</option>
+            <option>Tarde</option>
+            <option>Noche</option>
+          </select></div>
+        <div class="form-group"><label>Cantidad producida</label><input type="number" placeholder="0" /></div>
+        <div class="form-group"><label>Operario</label><select>
+            <option>Jaz</option>
+            <option>Majo</option>
+            <option>Operario noche</option>
+          </select></div>
+        <div class="form-group full"><label>Materia prima utilizada</label><textarea
+            placeholder="Ej: Harina 000: 10 kg, Levadura: 0.5 kg..."></textarea></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-ghost"
+          onclick="document.getElementById('modal-prod').style.display='none'">Cancelar</button>
+        <button class="btn btn-primary"
+          onclick="alert('Producción registrada'); document.getElementById('modal-prod').style.display='none'">Registrar</button>
+      </div>
+    </div>
+  </div>
+  <script src="../Scripts/Sidebar.js"></script>
+</body>
+
+</html>

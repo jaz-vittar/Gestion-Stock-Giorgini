@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reportes — Giorgini</title>
+  <link rel="stylesheet" href="../Estilos/Topbar.css" />
+  <link rel="stylesheet" href="../Estilos/Reportes.css" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="../Imagenes/Logo Giorgini.jpg" alt="Giorgini" class="logo-img" />
+      </div>
+      <nav class="sidebar-nav">
+        <a href="Inicio.html" class="nav-item"><span class="nav-icon">🏠</span><span>Inicio</span></a>
+        <a href="MateriaPrima.html" class="nav-item"><span class="nav-icon">🌾</span><span>Materia Prima e
+            Insumos</span></a>
+        <a href="Movimientos.html" class="nav-item"><span class="nav-icon">📦</span><span>Movimientos</span></a>
+        <a href="Proveedores.html" class="nav-item"><span class="nav-icon">🤝</span><span>Proveedores</span></a>
+        <a href="Produccion.html" class="nav-item"><span class="nav-icon">🍞</span><span>Producción</span></a>
+        <a href="Reportes.html" class="nav-item active"><span class="nav-icon">📊</span><span>Reportes</span></a>
+        <a href="Alertas.html" class="nav-item"><span class="nav-icon">🔔</span><span>Alertas</span><span
+            class="badge-nav" id="badge-total">0</span></a>
+      </nav>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle">☰</button>
+          <div>
+            <div class="topbar-title">Reportes</div>
+            <div class="topbar-sub">Entradas, salidas y bajas de materia prima</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <a href="Alertas.html" class="notif-btn">🔔<span class="notif-badge" id="badge-notif">0</span></a>
+          <div class="user-chip" id="userChip">
+            <img src="../Imagenes/Logo Giorgini.jpg" alt="Logo" class="user-chip-img" />
+            <div>
+              <div class="user-chip-name">Encargado</div>
+              <div class="user-chip-role">Depósito Central</div>
+            </div>
+            <span class="user-chip-arrow">▾</span>
+            <div class="user-dropdown" id="userDropdown">
+              <a href="../index.html" class="user-dropdown-item"><span>🔄</span> Cambiar cuenta</a>
+              <a href="../index.html" class="user-dropdown-item logout"><span>🚪</span> Cerrar sesión</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>Reportes</h1>
+            <p>Consultá y exportá movimientos por tipo y período</p>
+          </div>
+          <div class="grupo-botones">
+            <button class="btn btn-ghost" onclick="exportarPDF()">↓ PDF</button>
+            <button class="btn btn-ghost" onclick="exportarExcel()">↓ Excel</button>
+          </div>
+        </div>
+
+        <!-- Filtros globales -->
+        <div class="filters-row mb-16">
+          <div class="posicion-relativa">
+            <input type="text" id="input-producto-buscar" placeholder="Todos los productos..." autocomplete="off"
+              oninput="buscarProductoReporte()"
+              class="buscador-reporte" />
+            <input type="hidden" id="filtro-producto" />
+            <div id="sugerencias-reporte"
+              class="sugerencias-lista">
+            </div>
+          </div>
+          <select id="filtro-periodo" onchange="cargarReportes()">
+            <option value="diario">Diario (últimos 7 días)</option>
+            <option value="semanal" selected>Semanal (últimas 4 semanas)</option>
+            <option value="mensual">Mensual (últimos 6 meses)</option>
+          </select>
+          <input type="date" id="filtro-desde" onchange="cargarReportes()" onkeydown="return false;" />
+          <input type="date" id="filtro-hasta" onchange="cargarReportes()" onkeydown="return false;" />
+
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs">
+          <button class="tab-btn active" onclick="showTab('entradas', this)">📥 Entradas</button>
+          <button class="tab-btn" onclick="showTab('salidas', this)">📤 Salidas</button>
+          <button class="tab-btn" onclick="showTab('bajas', this)">⚠️ Bajas / Pérdidas</button>
+        </div>
+
+        <!-- TAB ENTRADAS -->
+        <div class="tab-panel active" id="tab-entradas">
+          <div class="two-col">
+            <div class="card">
+              <div class="card-title mb-12">Resumen de entradas</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th>Total ingresado</th>
+                    <th>Proveedor principal</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-resumen-entradas">
+                  <tr>
+                    <td colspan="3" class="texto-cargando">Cargando...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card">
+              <div class="card-title mb-12">Gráfico de entradas</div>
+              <svg id="grafico-entradas" width="100%" viewBox="0 0 260 120"
+                class="grafico-svg"></svg>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Detalle de entradas</div>
+            </div>
+            <div class="table-wrapper">
+              <table id="tabla-entradas">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Proveedor</th>
+                    <th>Lote</th>
+                    <th>Vencimiento</th>
+                    <th>Operario</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-entradas">
+                  <tr>
+                    <td colspan="7" class="texto-cargando">Cargando...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB SALIDAS -->
+        <div class="tab-panel" id="tab-salidas">
+          <div class="two-col">
+            <div class="card">
+              <div class="card-title mb-12">Resumen de salidas</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th>Total consumido</th>
+                    <th>Promedio diario</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-resumen-salidas">
+                  <tr>
+                    <td colspan="3" class="texto-cargando">Cargando...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card">
+              <div class="card-title mb-12">Gráfico de salidas</div>
+              <svg id="grafico-salidas" width="100%" viewBox="0 0 260 120"
+                class="grafico-svg"></svg>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Detalle de salidas</div>
+            </div>
+            <div class="table-wrapper">
+              <table id="tabla-salidas">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Motivo</th>
+                    <th>Observación</th>
+                    <th>Operario</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-salidas">
+                  <tr>
+                    <td colspan="6" class="texto-cargando">Cargando...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB BAJAS -->
+        <div class="tab-panel" id="tab-bajas">
+          <div class="two-col">
+            <div class="card">
+              <div class="card-title mb-12">Resumen de bajas</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th>Total perdido</th>
+                    <th>Motivo frecuente</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-resumen-bajas">
+                  <tr>
+                    <td colspan="3" class="texto-cargando">Cargando...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card">
+              <div class="card-title mb-12">Gráfico de bajas</div>
+              <svg id="grafico-bajas" width="100%" viewBox="0 0 260 120" class="grafico-svg"></svg>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Detalle de bajas y pérdidas</div>
+            </div>
+            <div class="table-wrapper">
+              <table id="tabla-bajas">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Motivo</th>
+                    <th>Observación</th>
+                    <th>Operario</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-bajas">
+                  <tr>
+                    <td colspan="6" class="texto-cargando">Cargando...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <footer class="page-footer">
+          <span>© 2026 Giorgini Panetteria. Todos los derechos reservados.</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="../Scripts/Reportes.js"></script>
+  <script src="../Scripts/Sidebar.js"></script>
+</body>
+
+</html>

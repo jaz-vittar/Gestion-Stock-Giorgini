@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Materia Prima — Giorgini</title>
+  <link rel="stylesheet" href="../Estilos/Topbar.css" />
+  <link rel="stylesheet" href="../Estilos/MateriaPrima.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="../Imagenes/Logo Giorgini.jpg" alt="Giorgini" class="logo-img" />
+      </div>
+      <nav class="sidebar-nav">
+        <a href="Inicio.html" class="nav-item"><span class="nav-icon">🏠</span><span>Inicio</span></a>
+        <a href="MateriaPrima.html" class="nav-item active"><span class="nav-icon">🌾</span><span>Materia Prima e
+            Insumos</span></a>
+        <a href="Movimientos.html" class="nav-item"><span class="nav-icon">📦</span><span>Movimientos</span></a>
+        <a href="Proveedores.html" class="nav-item"><span class="nav-icon">🤝</span><span>Proveedores</span></a>
+        <a href="Produccion.html" class="nav-item"><span class="nav-icon">🍞</span><span>Producción</span></a>
+        <a href="Reportes.html" class="nav-item"><span class="nav-icon">📊</span><span>Reportes</span></a>
+        <a href="Alertas.html" class="nav-item"><span class="nav-icon">🔔</span><span>Alertas</span><span
+            class="badge-nav" id="badge-total">0</span></a>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle">☰</button>
+          <div>
+            <div class="topbar-title">Materia Prima e Insumos</div>
+            <div class="topbar-sub">Stock, categorías y productos</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <a href="Alertas.html" class="notif-btn">🔔<span class="notif-badge" id="badge-notif">0</span></a>
+          <div class="user-chip" id="userChip">
+            <img src="../Imagenes/Logo Giorgini.jpg" alt="Logo" class="user-chip-img" />
+            <div>
+              <div class="user-chip-name">Encargado</div>
+              <div class="user-chip-role">Depósito Central</div>
+            </div>
+            <span class="user-chip-arrow">▾</span>
+            <div class="user-dropdown" id="userDropdown">
+              <a href="../index.html" class="user-dropdown-item"><span>🔄</span> Cambiar cuenta</a>
+              <a href="../index.html" class="user-dropdown-item logout"><span>🚪</span> Cerrar sesión</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>Materia Prima e Insumos</h1>
+            <p>Gestión de productos, stock y categorías</p>
+          </div>
+          <div class="grupo-botones">
+            <button class="btn btn-primary" onclick="abrirModalMP()">+ Nueva materia prima/insumo</button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab-btn active" onclick="showTab('materiaPrima', this)">🌾 Materia Prima</button>
+          <button class="tab-btn" onclick="showTab('insumos', this)">📦 Insumos</button>
+          <button class="tab-btn" onclick="showTab('limpieza', this)">🧹 Limpieza</button>
+        </div>
+
+        <!-- TAB MATERIA PRIMA -->
+        <div class="tab-panel active" id="tab-materiaPrima">
+          <div class="card">
+            <div class="filters-row filtros-separados">
+
+              <div class="grupo-botones">
+                <input type="text" placeholder="🔍 Buscar producto..."
+                  oninput="filtrarTabla(this.value, 'tbody-materiaPrima')" />
+
+                <select onchange="filtrarEstado(this.value, 'tbody-materiaPrima')">
+                  <option value="">Todos los estados</option>
+                  <option value="OK">OK</option>
+                  <option value="Bajo">Stock bajo</option>
+                  <option value="Crítico">Crítico</option>
+                </select>
+              </div>
+
+              <button class="btn btn-primary" onclick="abrirSelectorEditar()">
+                ✏️ Editar Producto
+              </button>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th>Stock actual por lote</th>
+                    <th>Stock mínimo total</th>
+                    <th>Unidad</th>
+                    <th>Lotes</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+
+                <tbody id="tbody-materiaPrima">
+                  <tr>
+                    <td colspan="7" class="tabla-vacia">
+                      Cargando...
+                    </td>
+                  </tr>
+                </tbody>
+
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB INSUMOS -->
+        <div class="tab-panel" id="tab-insumos">
+          <div class="card">
+            <div class="filters-row filtros-separados">
+
+              <div class="grupo-botones">
+                <input type="text" placeholder="🔍 Buscar insumo..."
+                  oninput="filtrarTabla(this.value, 'tbody-insumos')" />
+
+                <select onchange="filtrarEstado(this.value, 'tbody-insumos')">
+                  <option value="">Todos los estados</option>
+                  <option value="OK">OK</option>
+                  <option value="Bajo">Stock bajo</option>
+                  <option value="Crítico">Crítico</option>
+                </select>
+              </div>
+
+              <button class="btn btn-primary" onclick="abrirSelectorEditar()">
+                ✏️ Editar Producto
+              </button>
+
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th>Stock actual</th>
+                    <th>Stock mínimo</th>
+                    <th>Unidad</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+
+                <tbody id="tbody-insumos">
+                  <tr>
+                    <td colspan="5" class="tabla-vacia">
+                      Cargando...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <!-- TAB LIMPIEZA -->
+        <div class="tab-panel" id="tab-limpieza">
+          <div class="card">
+            <div class="filters-row filtros-separados">
+
+              <div class="grupo-botones">
+                <input type="text" placeholder="🔍 Buscar producto..."
+                  oninput="filtrarTabla(this.value, 'tbody-limpieza')" />
+
+                <select onchange="filtrarEstado(this.value, 'tbody-limpieza')">
+                  <option value="">Todos los estados</option>
+                  <option value="OK">OK</option>
+                  <option value="Bajo">Stock bajo</option>
+                  <option value="Crítico">Crítico</option>
+                </select>
+              </div>
+
+              <button class="btn btn-primary" onclick="abrirSelectorEditar()">
+                ✏️ Editar Producto
+              </button>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th>Stock actual</th>
+                    <th>Stock mínimo</th>
+                    <th>Unidad</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+
+                <tbody id="tbody-limpieza">
+                  <tr>
+                    <td colspan="5" class="tabla-vacia">
+                      Cargando...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <footer class="page-footer">
+          <span>© 2026 Giorgini Panetteria. Todos los derechos reservados.</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL NUEVA MATERIA PRIMA -->
+  <div id="modal-mp"
+    class="modal-fondo">
+    <div
+      class="modal-caja">
+      <div class="modal-encabezado">
+        <h2 class="modal-titulo" id="modal-mp-titulo">Nueva materia prima o insumo</h2>
+        <button onclick="document.getElementById('modal-mp').style.display='none'"
+          class="modal-cerrar">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Nombre</label><input type="text" id="mp-nombre" placeholder="Ej: Harina 000" />
+        </div>
+        <div class="form-group">
+          <label>Categoría</label>
+          <select id="insumos-select" onchange="autoUnidad()">
+            <option value="">Seleccionar...</option>
+            <option value="harinas">Harinas</option>
+            <option value="almacen">Almacén</option>
+            <option value="pasteleria">Pastelería</option>
+            <option value="frutos">Frutos secos / semillas</option>
+            <option value="insumos">Insumos</option>
+            <option value="limpieza">Limpieza</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Stock inicial</label><input type="number" id="mp-stock" placeholder="0" /></div>
+        <div class="form-group">
+          <label>Unidad</label>
+          <select id="unidad-select">
+            <option>kg</option>
+            <option>litros</option>
+            <option>unidades</option>
+            <option>gramos</option>
+            <option>bolsa</option>
+            <option>caja</option>
+            <option>bidón</option>
+            <option>fardo</option>
+            <option>balde</option>
+            <option>lata</option>
+            <option>pieza</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Stock mínimo</label><input type="number" id="mp-minimo" placeholder="0" />
+        </div>
+        <div class="form-group" id="grupo-mp-proveedor">
+          <label>Proveedor</label>
+          <input type="text" id="mp-proveedor" placeholder="Ej: San Nicolás" />
+        </div>
+      </div>
+      <!-- SECCIÓN LOTES (solo visible al editar) -->
+      <div id="seccion-lotes"
+        class="seccion-lotes">
+        <div class="lotes-titulo">📦 Lotes registrados</div>
+        <div id="lista-lotes-modal"></div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-danger btn-eliminar" id="btn-eliminar-mp">
+          Desactivar</button>
+        <button class="btn btn-ghost"
+          onclick="document.getElementById('modal-mp').style.display='none'">Cancelar</button>
+        <button class="btn btn-primary" id="btn-guardar-mp" onclick="guardarProducto()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-editar-selector"
+    class="modal-fondo">
+
+    <div class="modal-caja-selector">
+
+      <div class="modal-encabezado">
+        <h2>Seleccionar producto</h2>
+
+        <button onclick="cerrarSelectorEditar()" class="modal-cerrar-grande">
+          ✕
+        </button>
+      </div>
+
+      <input type="text" id="buscador-editar" placeholder="🔍 Buscar producto..." oninput="filtrarProductosEditar()"
+        class="buscador-editar">
+
+      <div class="selector-pestanas">
+        <button id="tab-activos" onclick="cambiarTabSelector('activos')"
+          class="pestana-selector-activa">
+          Activos
+        </button>
+        <button id="tab-inactivos" onclick="cambiarTabSelector('inactivos')"
+          class="pestana-selector-inactiva">
+          Inactivos
+        </button>
+      </div>
+
+      <div id="lista-productos-editar"
+        class="lista-productos-editar">
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../Scripts/MateriaPrima.js"></script>
+  <script src="../Scripts/Sidebar.js"></script>
+</body>
+
+</html>

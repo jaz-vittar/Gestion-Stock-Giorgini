@@ -1,0 +1,250 @@
+/* ====== CONTENIDO ====== */
+.content {
+  flex: 1;
+  padding: 24px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page-header h1 { 
+    font-size: 20px; 
+    font-weight: 700; 
+    font-family: 'Playfair Display', serif; 
+}
+
+.page-header p { 
+    font-size: 13px; 
+    color: var(--text-muted); 
+    margin-top: 2px; 
+}
+
+
+/* ====== RECUADROS ====== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  margin-bottom: 16px;
+}
+
+.card-header {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.card-title { 
+    font-size: 14px; 
+    font-weight: 700; 
+    color: var(--text); 
+    display: flex; 
+    align-items: 
+    center; 
+    gap: 8px; 
+}
+
+
+/* ====== BUTTONS ====== */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 18px;
+  border-radius: 9px;
+  font-size: 13px; font-weight: 700;
+  cursor: pointer;
+  border: none;
+  font-family: 'Lato', sans-serif;
+  transition: all 0.15s;
+  text-decoration: none;
+}
+
+.btn-primary { background: var(--brown); color: white; }
+.btn-primary:hover { background: var(--brown-dark); }
+
+
+/* ====== TABLAS ====== */
+.table-wrapper { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+thead th {
+  text-align: left;
+  font-size: 11px; font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody td {
+  padding: 11px 12px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--bg); }
+td strong { color: var(--text); }
+
+
+/* ====== FILTROS ====== */
+.filters-row {
+  display: flex; align-items: center;
+  gap: 8px; margin-bottom: 16px; flex-wrap: wrap;
+}
+
+.filters-row select,
+.filters-row input[type="text"],
+.filters-row input[type="date"] {
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: 'Lato', sans-serif;
+  outline: none;
+}
+
+.filters-row input[type="text"] { min-width: 220px; }
+
+
+/* ====== FORMS ====== */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group.full { grid-column: 1 / -1; }
+
+label { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+
+input, select, textarea {
+  font-family: 'Lato', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--brown);
+  box-shadow: 0 0 0 3px rgba(107,58,42,0.10);
+}
+
+textarea { resize: vertical; min-height: 75px; }
+
+.form-actions {
+  display: flex; justify-content: flex-end;
+  gap: 10px; margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* ====== ESTILOS MOVIDOS DESDE EL HTML ====== */
+.metricas-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.metrica-card {
+  margin: 0;
+  text-align: center;
+}
+
+.metrica-icono {
+  font-size: 28px;
+}
+
+.metrica-valor {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.metrica-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.metrica-valor-pan {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 4px 0;
+  color: var(--purple);
+}
+
+.metrica-valor-facturas {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 4px 0;
+  color: var(--yellow);
+}
+
+.metrica-valor-medialunas {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 4px 0;
+  color: #5D4037;
+}
+
+.grupo-botones {
+  display: flex;
+  gap: 8px;
+}
+
+.produccion-fecha {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.modal-fondo {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-caja {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+
+.modal-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-titulo {
+  font-size: 17px;
+  font-family: 'Playfair Display',serif;
+}
+
+.modal-cerrar {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}

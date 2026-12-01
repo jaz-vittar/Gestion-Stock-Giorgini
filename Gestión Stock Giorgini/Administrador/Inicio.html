@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inicio — Giorgini Panetteria</title>
+  <link rel="stylesheet" href="../Estilos/Topbar.css" />
+  <link rel="stylesheet" href="../Estilos/Inicio.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="../Imagenes/Logo Giorgini.jpg" alt="Giorgini" class="logo-img" />
+      </div>
+      <nav class="sidebar-nav">
+        <a href="Inicio.html" class="nav-item active"><span class="nav-icon">🏠</span><span>Inicio</span></a>
+        <a href="MateriaPrima.html" class="nav-item"><span class="nav-icon">🌾</span><span>Materia Prima e
+            Insumos</span></a>
+        <a href="Movimientos.html" class="nav-item"><span class="nav-icon">📦</span><span>Movimientos</span></a>
+        <a href="Proveedores.html" class="nav-item"><span class="nav-icon">🤝</span><span>Proveedores</span></a>
+        <a href="Produccion.html" class="nav-item"><span class="nav-icon">🍞</span><span>Producción</span></a>
+        <a href="Reportes.html" class="nav-item"><span class="nav-icon">📊</span><span>Reportes</span></a>
+        <a href="Alertas.html" class="nav-item"><span class="nav-icon">🔔</span><span>Alertas</span><span
+            class="badge-nav" id="badge-total">0</span></a>
+      </nav>
+    </aside>
+
+    <div class="main-wrapper">
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle">☰</button>
+          <div>
+            <div class="topbar-greeting">¡Hola, Encargado!</div>
+            <div class="topbar-sub">Bienvenido a Giorgini Panetteria</div>
+          </div>
+        </div>
+        <div class="topbar-center">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="buscador-productos" placeholder="Buscar producto, ingrediente..." />
+          </div>
+        </div>
+        <div class="topbar-right">
+          <a href="Alertas.html" class="notif-btn">🔔<span class="notif-badge" id="badge-notif">0</span></a>
+          <div class="user-chip" id="userChip">
+            <img src="../Imagenes/Logo Giorgini.jpg" alt="Logo" class="user-chip-img" />
+            <div>
+              <div class="user-chip-name">Encargado</div>
+              <div class="user-chip-role">Depósito Central</div>
+            </div>
+            <span class="user-chip-arrow">▾</span>
+            <div class="user-dropdown" id="userDropdown">
+              <a href="../index.html" class="user-dropdown-item"><span>🔄</span> Cambiar cuenta</a>
+              <a href="../index.html" class="user-dropdown-item logout"><span>🚪</span> Cerrar sesión</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <!-- COMBO SELECTOR -->
+        <div class="combo-bar">
+          <label>Ver producto:</label>
+          <select id="producto-select" onchange="actualizarProducto()"></select>
+          <div class="toggle-group">
+            <button class="toggle-btn active-ambos" id="btn-ambos" onclick="setVista('ambos')">Entradas y
+              salidas</button>
+            <button class="toggle-btn" id="btn-entrada" onclick="setVista('entrada')">Solo entradas</button>
+            <button class="toggle-btn" id="btn-salida" onclick="setVista('salida')">Solo salidas</button>
+          </div>
+        </div>
+
+        <!-- TARJETAS -->
+        <div class="product-card">
+          <div class="pcard">
+            <div class="pcard-label">Stock actual (Total)</div>
+            <div class="pcard-value green" id="stock-actual">—</div>
+          </div>
+          <div class="pcard">
+            <div class="pcard-label">Último lote ingresado</div>
+            <div class="pcard-value purple" id="ultimo-lote">—</div>
+            <div class="pcard-sub lote-detalle" id="lote-detalle">
+            </div>
+          </div>
+          <div class="pcard">
+            <div class="pcard-label">Stock mínimo (Total)</div>
+            <div class="pcard-value orange" id="promedio-diario">—</div>
+          </div>
+        </div>
+
+        <!-- GRÁFICO -->
+        <div class="chart-card">
+          <div class="chart-encabezado">
+            <div class="chart-title" id="chart-title">Evolución últimas 2 semanas</div>
+            <div class="chart-leyenda">
+              <span><span
+                  class="leyenda-punto-entrada"></span>Entradas</span>
+              <span><span
+                  class="leyenda-punto-salida"></span>Salidas</span>
+            </div>
+          </div>
+          <svg class="line-chart" viewBox="0 0 700 160" preserveAspectRatio="none">
+            <line x1="0" y1="20" x2="700" y2="20" stroke="#f0f0f0" stroke-width="1" />
+            <line x1="0" y1="60" x2="700" y2="60" stroke="#f0f0f0" stroke-width="1" />
+            <line x1="0" y1="100" x2="700" y2="100" stroke="#f0f0f0" stroke-width="1" />
+            <line x1="0" y1="140" x2="700" y2="140" stroke="#f0f0f0" stroke-width="1" />
+            <text id="grid-label-tope" x="4" y="24" font-size="10" fill="#aaa">60kg</text>
+            <text id="grid-label-medio" x="4" y="64" font-size="10" fill="#aaa">40kg</text>
+            <text id="grid-label-bajo" x="4" y="104" font-size="10" fill="#aaa">20kg</text>
+            <path id="linea-entrada"
+              d="M40,90 L90,70 L140,80 L190,55 L240,65 L290,45 L340,60 L390,50 L440,40 L490,55 L540,45 L590,60 L650,50"
+              fill="none" stroke="#4CAF50" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+            <path id="area-entrada"
+              d="M40,90 L90,70 L140,80 L190,55 L240,65 L290,45 L340,60 L390,50 L440,40 L490,55 L540,45 L590,60 L650,50 L650,140 L40,140 Z"
+              fill="rgba(76,175,80,0.08)" />
+            <circle class="punto-entrada" cx="40" cy="90" r="3.5" fill="#4CAF50" />
+            <circle class="punto-entrada" cx="240" cy="65" r="3.5" fill="#4CAF50" />
+            <circle class="punto-entrada" cx="440" cy="40" r="3.5" fill="#4CAF50" />
+            <circle class="punto-entrada" cx="650" cy="50" r="3.5" fill="#4CAF50" />
+            <path id="linea-salida"
+              d="M40,110 L90,105 L140,115 L190,100 L240,108 L290,98 L340,120 L390,95 L440,110 L490,100 L540,90 L590,105 L650,95"
+              fill="none" stroke="#9C27B0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+            <path id="area-salida"
+              d="M40,110 L90,105 L140,115 L190,100 L240,108 L290,98 L340,120 L390,95 L440,110 L490,100 L540,90 L590,105 L650,95 L650,140 L40,140 Z"
+              fill="rgba(156,39,176,0.07)" />
+            <circle class="punto-salida" cx="40" cy="110" r="3.5" fill="#9C27B0" />
+            <circle class="punto-salida" cx="240" cy="108" r="3.5" fill="#9C27B0" />
+            <circle class="punto-salida" cx="440" cy="110" r="3.5" fill="#9C27B0" />
+            <circle class="punto-salida" cx="650" cy="95" r="3.5" fill="#9C27B0" />
+          </svg>
+          <div id="fechas-grafico"
+            class="fechas-grafico">
+            <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+            <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+          </div>
+        </div>
+
+        <!-- FILA INFERIOR -->
+        <div class="bottom-row">
+
+          <!-- Entradas recientes -->
+          <div class="card" id="card-entradas">
+            <div class="card-header">
+              <div class="card-title">Entradas recientes</div>
+              <a href="Movimientos.html" class="link-ver">Ver todas</a>
+            </div>
+            <div class="mov-list" id="lista-entradas">
+              <div class="texto-cargando">Cargando...</div>
+            </div>
+          </div>
+
+          <!-- Salidas recientes -->
+          <div class="card" id="card-salidas">
+            <div class="card-header">
+              <div class="card-title">Salidas recientes</div>
+              <a href="Movimientos.html" class="link-ver">Ver todas</a>
+            </div>
+            <div class="mov-list" id="lista-salidas">
+              <div class="texto-cargando">Cargando...</div>
+            </div>
+          </div>
+
+        </div>
+
+        <footer class="page-footer">
+          <span>© 2026 Giorgini Panetteria. Todos los derechos reservados.</span>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="../Scripts/Sidebar.js"></script>
+  <script src="../Scripts/Inicio.js"></script>
+</body>
+
+</html>

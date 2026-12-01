@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proveedores — Giorgini</title>
+  <link rel="stylesheet" href="../Estilos/Topbar.css" />
+  <link rel="stylesheet" href="../Estilos/Proveedores.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="../Imagenes/Logo Giorgini.jpg" alt="Giorgini" class="logo-img" />
+      </div>
+      <nav class="sidebar-nav">
+        <a href="Inicio.html" class="nav-item"><span class="nav-icon">🏠</span><span>Inicio</span></a>
+        <a href="MateriaPrima.html" class="nav-item"><span class="nav-icon">🌾</span><span>Materia Prima e
+            Insumos</span></a>
+        <a href="Movimientos.html" class="nav-item"><span class="nav-icon">📦</span><span>Movimientos</span></a>
+        <a href="Proveedores.html" class="nav-item active"><span class="nav-icon">🤝</span><span>Proveedores</span></a>
+        <a href="Produccion.html" class="nav-item"><span class="nav-icon">🍞</span><span>Producción</span></a>
+        <a href="Reportes.html" class="nav-item"><span class="nav-icon">📊</span><span>Reportes</span></a>
+        <a href="Alertas.html" class="nav-item"><span class="nav-icon">🔔</span><span>Alertas</span><span
+            class="badge-nav" id="badge-total">0</span></a>
+      </nav>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle">☰</button>
+          <div>
+            <div class="topbar-title">Proveedores</div>
+            <div class="topbar-sub">Gestión de contactos y proveedores</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <a href="Alertas.html" class="notif-btn">🔔<span class="notif-badge" id="badge-notif">0</span></a>
+          <div class="user-chip" id="userChip">
+            <img src="../Imagenes/Logo Giorgini.jpg" alt="Logo" class="user-chip-img" />
+            <div>
+              <div class="user-chip-name">Encargado</div>
+              <div class="user-chip-role">Depósito Central</div>
+            </div>
+            <span class="user-chip-arrow">▾</span>
+            <div class="user-dropdown" id="userDropdown">
+              <a href="../index.html" class="user-dropdown-item"><span>🔄</span> Cambiar cuenta</a>
+              <a href="../index.html" class="user-dropdown-item logout"><span>🚪</span> Cerrar sesión</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>Proveedores</h1>
+            <p>Listado de proveedores activos</p>
+          </div>
+          <button class="btn btn-primary" onclick="abrirModal()">+ Nuevo proveedor</button>
+        </div>
+
+        <div class="filters-row mb-16">
+          <input type="text" placeholder="🔍 Buscar proveedor..." oninput="filtrarProveedores(this.value)" />
+        </div>
+
+        <div id="prov-grid" class="prov-grid">
+          <div class="texto-cargando">Cargando
+            proveedores...</div>
+        </div>
+
+        <footer class="page-footer mt-20">
+          <span>© 2026 Giorgini Panetteria. Todos los derechos reservados.</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL NUEVO PROVEEDOR -->
+  <div id="modal-prov"
+    class="modal-fondo">
+    <div
+      class="modal-caja">
+      <div class="modal-encabezado">
+        <h2 class="modal-titulo">Nuevo proveedor</h2>
+        <button onclick="cerrarModal()" class="modal-cerrar">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Nombre</label><input type="text" id="p-nombre"
+            placeholder="Nombre del proveedor" /></div>
+        <div class="form-group"><label>Rubro</label><input type="text" id="p-rubro"
+            placeholder="Ej: Harinas / lácteos" /></div>
+        <div class="form-group"><label>Teléfono</label><input type="text" id="p-tel" placeholder="(0381) 0000-0000" />
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" id="p-email"
+            placeholder="email@proveedor.com" /></div>
+        <div class="form-group"><label>Días de entrega</label><input type="text" id="p-dias"
+            placeholder="Lunes y Jueves" /></div>
+        <div class="form-group"><label>Horario</label><input type="text" id="p-horario"
+            placeholder="Ej: hasta las 9:30hs" /></div>
+        <div class="form-group ancho-completo"><label>Notas</label><textarea id="p-notas"
+            placeholder="Observaciones importantes..."></textarea></div>
+
+        <!-- MATERIAS PRIMAS QUE PROVEE -->
+        <div class="form-group ancho-completo">
+          <label>Materias primas / insumos que provee</label>
+          <input type="text" id="buscador-productos-prov" placeholder="🔍 Filtrar productos..."
+            oninput="filtrarProductosProveedor(this.value)"
+            class="buscador-productos-prov">
+          <div id="lista-productos-proveedor"
+            class="lista-productos-proveedor">
+            Cargando productos...
+          </div>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-ghost" onclick="cerrarModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="guardarProveedor()">Guardar</button>
+        <button class="btn btn-danger btn-eliminar" id="btn-eliminar-prov">
+          Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../Scripts/Proveedores.js"></script>
+  <script src="../Scripts/Sidebar.js"></script>
+</body>
+
+</html>

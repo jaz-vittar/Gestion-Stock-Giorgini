@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movimientos — Giorgini</title>
+  <link rel="stylesheet" href="../Estilos/Topbar.css" />
+  <link rel="stylesheet" href="../Estilos/Movimientos.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="../Imagenes/Logo Giorgini.jpg" alt="Giorgini" class="logo-img" />
+      </div>
+      <nav class="sidebar-nav">
+        <a href="Movimientos.html" class="nav-item active"><span class="nav-icon">📦</span><span>Movimientos</span></a>
+      </nav>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle">☰</button>
+          <div>
+            <div class="topbar-title">Movimientos</div>
+            <div class="topbar-sub">Registrá entradas y salidas</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="user-chip" id="userChip">
+            <img src="../Imagenes/Logo Giorgini.jpg" alt="Logo" class="user-chip-img" />
+            <div>
+              <div class="user-chip-name">Encargado</div>
+              <div class="user-chip-role">Depósito Central</div>
+            </div>
+            <span class="user-chip-arrow">▾</span>
+            <div class="user-dropdown" id="userDropdown">
+              <a href="../index.html" class="user-dropdown-item"><span>🔄</span> Cambiar cuenta</a>
+              <a href="../index.html" class="user-dropdown-item logout"><span>🚪</span> Cerrar sesión</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>Movimientos</h1>
+            <p>Registrá y consultá todos los movimientos del depósito</p>
+          </div>
+        </div>
+
+        <div class="movimientos-layout">
+
+          <!-- FORMULARIO -->
+          <!-- FORMULARIO -->
+          <div class="card card-fija">
+            <div class="card-title mb-16">Registrar movimiento</div>
+            <div class="tipo-selector">
+              <button class="tipo-btn sel-entrada" id="btn-entrada" onclick="setTipo('entrada')">↓ Entrada</button>
+              <button class="tipo-btn" id="btn-salida" onclick="setTipo('salida')">↑ Salida</button>
+            </div>
+
+            <div id="motivos-entrada">
+              <div class="form-group mb-16">
+                <label>Motivo de entrada</label>
+                <select id="select-motivo-entrada">
+                  <option value="">Seleccionar motivo...</option>
+                  <option value="Compra a proveedor">🛒 Compra a proveedor</option>
+                  <option value="Muestra de proveedor">🎁 Muestra de proveedor</option>
+                  <option value="Devolución">↩️ Devolución</option>
+                  <option value="Otro">📋 Otro</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="motivos-salida" class="oculto">
+              <div class="form-group mb-16">
+                <label>Motivo de salida</label>
+                <select id="select-motivo-salida">
+                  <option value="">Seleccionar motivo...</option>
+                  <option value="Producción">🍞 Producción</option>
+                  <option value="Descarte">🗑️ Descarte</option>
+                  <option value="Contaminación">☣️ Contaminación</option>
+                  <option value="Vencimiento">⏰ Vencimiento</option>
+                  <option value="Derrame / rotura">💧 Derrame / rotura</option>
+                  <option value="Otro">📋 Otro</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="campos-formulario">
+
+              <div class="form-group posicion-relativa">
+                <label>Materia prima / insumo</label>
+                <input type="text" id="input-mp-buscar" placeholder="Buscar producto..." autocomplete="off"
+                  oninput="buscarProductoMovimiento()" />
+                <input type="hidden" id="select-mp" />
+                <div id="sugerencias-mp"
+                  class="sugerencias-lista">
+                </div>
+              </div>
+
+              <div class="grid-2-columnas">
+                <div class="form-group"><label>Cantidad</label><input type="number" id="input-cantidad" placeholder="0"
+                    min="0" step="0.1" /></div>
+                <div class="form-group">
+                  <label>Unidad</label>
+                  <select id="unidad-mov">
+                    <option>kg</option>
+                    <option>litros</option>
+                    <option>unidades</option>
+                    <option>gramos</option>
+                    <option>bolsa</option>
+                    <option>caja</option>
+                    <option>bidón</option>
+                    <option>fardo</option>
+                    <option>balde</option>
+                    <option>lata</option>
+                    <option>pieza</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="campos-entrada">
+                <div class="grid-2-columnas-separado">
+                  <div class="form-group">
+                    <label>Proveedor</label>
+                    <select id="select-proveedor">
+                      <option value="">Cargando...</option>
+                    </select>
+                  </div>
+                  <div class="form-group"><label>Número de lote</label><input type="text" id="input-lote"
+                      placeholder="Ej: A-042" /></div>
+                </div>
+                <div class="grid-2-columnas-separado">
+                  <div class="form-group"><label>Fecha de ingreso</label><input type="text" id="fecha-ingreso"
+                      readonly /></div>
+                  <div class="form-group"><label>Fecha de vencimiento</label><input type="date" id="mp-vencimiento"
+                      onkeydown="return false;" /></div>
+                </div>
+              </div>
+
+              <div id="campos-salida" class="campos-salida">
+                <div class="form-group"><label>Fecha de salida</label><input type="text" id="fecha-salida" readonly />
+                </div>
+                <div class="form-group campo-operario" id="campo-operario">
+                  <label>Operario que demandó</label>
+                  <select id="select-operario">
+                    <option value="">Seleccionar operario...</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Observaciones</label>
+                <textarea id="obs" placeholder="Ej: elaboración de hogazas, descarte por..."></textarea>
+              </div>
+
+            </div>
+
+            <div class="form-actions form-actions-compacto">
+              <button class="btn btn-primary" id="btn-submit" onclick="registrar()">Registrar entrada</button>
+            </div>
+          </div>
+          <!-- HISTORIAL -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Historial de movimientos</div>
+            </div>
+            <div class="filters-row mb-12">
+              <select id="filtro-tipo" onchange="cargarHistorial()" class="filtro-select">
+                <option value="">Todos los tipos</option>
+                <option value="entrada">Entradas</option>
+                <option value="salida">Salidas</option>
+              </select>
+              <input type="date" id="filtro-fecha" onchange="cargarHistorial()" onkeydown="return false;" />
+            </div>
+            <div id="historial-lista">
+              <div class="texto-cargando">Cargando historial...</div>
+            </div>
+          </div>
+
+        </div>
+
+        <footer class="page-footer mt-20">
+          <span>© 2026 Giorgini Panetteria. Todos los derechos reservados.</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="../Scripts/Movimientos.js"></script>
+  <script src="../Scripts/Sidebar.js"></script>
+</body>
+
+</html>
