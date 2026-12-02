@@ -12,7 +12,7 @@ let todosLosProductosRep = [];
 
 async function cargarFiltroProductos() {
   try {
-    const res = await fetch('http://localhost:3000/api/productos', {
+    const res = await fetch(API_URL + '/api/productos', {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     todosLosProductosRep = await res.json();
@@ -70,7 +70,7 @@ async function cargarReportes() {
   const desde      = document.getElementById('filtro-desde')?.value || '';
   const hasta      = document.getElementById('filtro-hasta')?.value || '';
 
-  let url = 'http://localhost:3000/api/movimientos?';
+  let url = API_URL + '/api/movimientos?';
   if (productoId) url += `producto_id=${productoId}&`;
   if (desde)      url += `desde=${desde}&`;
   if (hasta)      url += `hasta=${hasta}&`;

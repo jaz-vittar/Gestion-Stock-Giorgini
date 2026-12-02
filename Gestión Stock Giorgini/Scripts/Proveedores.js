@@ -30,7 +30,7 @@ let todosLosProductosProv = [];
 // ── CARGAR PROVEEDORES ───────────────────────────────────────
 async function cargarProveedores() {
   try {
-    const res = await fetch('http://localhost:3000/api/proveedores', {
+    const res = await fetch(API_URL + '/api/proveedores', {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     todosLosProveedores = await res.json();
@@ -90,7 +90,7 @@ function filtrarProveedores(texto) {
 // ── PRODUCTOS QUE PROVEE (checkboxes en el modal) ─────────────
 async function cargarProductosParaAsignar() {
   try {
-    const res = await fetch('http://localhost:3000/api/productos', {
+    const res = await fetch(API_URL + '/api/productos', {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     todosLosProductosProv = await res.json();
@@ -138,7 +138,7 @@ function obtenerProductosSeleccionados() {
 async function guardarAsignacionProductos(proveedorId) {
   const producto_ids = obtenerProductosSeleccionados();
   try {
-    await fetch(`http://localhost:3000/api/proveedores/${proveedorId}/productos`, {
+    await fetch(`${API_URL}/api/proveedores/${proveedorId}/productos`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
       body: JSON.stringify({ producto_ids })
@@ -185,7 +185,7 @@ async function guardarProveedor() {
   };
 
   try {
-    const res = await fetch('http://localhost:3000/api/proveedores', {
+    const res = await fetch(API_URL + '/api/proveedores', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -235,7 +235,7 @@ async function editarProveedor(id) {
 
   // Traer qué productos tiene asignados este proveedor y tildarlos
   try {
-    const res = await fetch(`http://localhost:3000/api/proveedores/${id}/productos`, {
+    const res = await fetch(`${API_URL}/api/proveedores/${id}/productos`, {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     const idsAsignados = await res.json();
@@ -260,7 +260,7 @@ async function actualizarProveedor(id) {
   if (!body.nombre) { alert('Ingresá un nombre.'); return; }
 
   try {
-    const res = await fetch(`http://localhost:3000/api/proveedores/${id}`, {
+    const res = await fetch(`${API_URL}/api/proveedores/${id}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -295,7 +295,7 @@ cargarProductosParaAsignar();
 async function eliminarProveedor(id) {
   if (!confirm('¿Estás seguro que querés eliminar este proveedor?')) return;
   try {
-    const res = await fetch(`http://localhost:3000/api/proveedores/${id}`, {
+    const res = await fetch(`${API_URL}/api/proveedores/${id}`, {
       method: 'DELETE',
       headers: { 'Authorization': `Bearer ${token}` }
     });

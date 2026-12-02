@@ -67,7 +67,7 @@ function setTipo(tipo) {
 // ── CARGAR PRODUCTOS EN SELECT ───────────────────────────────
 async function cargarSelectProductos() {
   try {
-    const res = await fetch('http://localhost:3000/api/productos', {
+    const res = await fetch(API_URL + '/api/productos', {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     const productos = await res.json();
@@ -116,7 +116,7 @@ async function cargarSelectProductos() {
 // ── CARGAR PROVEEDORES EN SELECT ─────────────────────────────
 async function cargarSelectProveedores() {
   try {
-    const res = await fetch('http://localhost:3000/api/proveedores', {
+    const res = await fetch(API_URL + '/api/proveedores', {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     const proveedores = await res.json();
@@ -174,7 +174,7 @@ if (fv) {
   }
 
   try {
-    const res = await fetch('http://localhost:3000/api/movimientos', {
+    const res = await fetch(API_URL + '/api/movimientos', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -208,7 +208,7 @@ async function cargarHistorial() {
   const tipo  = document.getElementById('filtro-tipo').value;
   const fecha = document.getElementById('filtro-fecha').value;
 
-  let url = 'http://localhost:3000/api/movimientos?';
+  let url = API_URL + '/api/movimientos?';
   if (tipo)  url += `tipo=${tipo}&`;
   if (fecha) url += `desde=${fecha}&hasta=${fecha}`;
 
@@ -260,7 +260,7 @@ function renderHistorial(lista) {
 // ── FILTRAR PROVEEDORES POR PRODUCTO ─────────────────────────
 async function filtrarProveedoresPorProducto(productoId) {
   try {
-    const res = await fetch(`http://localhost:3000/api/movimientos/proveedores-por-producto/${productoId}`, {
+    const res = await fetch(`${API_URL}/api/movimientos/proveedores-por-producto/${productoId}`, {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     const proveedores = await res.json();
@@ -282,7 +282,7 @@ let todosLosProductosMov = [];
 
 async function cargarSelectProductos() {
   try {
-    const res = await fetch('http://localhost:3000/api/productos', {
+    const res = await fetch(API_URL + '/api/productos', {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     todosLosProductosMov = await res.json();
@@ -343,7 +343,7 @@ document.addEventListener('click', (e) => {
 // ── CARGAR OPERARIOS ─────────────────────────────────────────
 async function cargarOperarios() {
   try {
-    const res = await fetch('http://localhost:3000/api/auth/operarios', {
+    const res = await fetch(API_URL + '/api/auth/operarios', {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     const operarios = await res.json();
@@ -432,7 +432,7 @@ async function previsualizarMasivo() {
   preview.innerHTML = '<div style="font-size:13px;">Calculando diferencias...</div>';
 
   try {
-    const res = await fetch('http://localhost:3000/api/movimientos/masivo', {
+    const res = await fetch(API_URL + '/api/movimientos/masivo', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
       body: JSON.stringify({ items: filasMasivo, simular: true })
@@ -476,7 +476,7 @@ async function aplicarMasivo() {
   if (!confirm('¿Aplicar la actualización de stock? Se van a registrar movimientos de "ajuste de inventario".')) return;
 
   try {
-    const res = await fetch('http://localhost:3000/api/movimientos/masivo', {
+    const res = await fetch(API_URL + '/api/movimientos/masivo', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
       body: JSON.stringify({ items: filasMasivo, simular: false })
@@ -489,7 +489,7 @@ async function aplicarMasivo() {
       cerrarModalMasivo();
       cargarHistorial();
       // Refrescar stock de productos (para la plantilla y el buscador)
-      fetch('http://localhost:3000/api/productos', { headers: { 'Authorization': `Bearer ${token}` } })
+      fetch(API_URL + '/api/productos', { headers: { 'Authorization': `Bearer ${token}` } })
         .then(r => r.json())
         .then(productos => { todosLosProductosMov = productos; })
         .catch(err => console.error('Error al refrescar productos:', err));

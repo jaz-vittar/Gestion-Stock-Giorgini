@@ -3,17 +3,17 @@ if (!token) window.location.href = '../index.html';
 
 async function cargarAlertas() {
   try {
-    const res = await fetch('http://localhost:3000/api/alertas', {
+    const res = await fetch(API_URL + '/api/alertas', {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     const alertas = await res.json();
 
-    const resP = await fetch('http://localhost:3000/api/productos', {
+    const resP = await fetch(API_URL + '/api/productos', {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     const productos = await resP.json();
 
-    const resL = await fetch('http://localhost:3000/api/movimientos/lotes-stock', {
+    const resL = await fetch(API_URL + '/api/movimientos/lotes-stock', {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     const lotes = await resL.json();

@@ -75,7 +75,7 @@ let todosLosProveedores = [];
 
 async function cargarProveedoresDatalist() {
   try {
-    const res = await fetch('http://localhost:3000/api/proveedores', {
+    const res = await fetch(API_URL + '/api/proveedores', {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     todosLosProveedores = await res.json();
@@ -96,7 +96,7 @@ async function resolverProveedorId(nombreProveedor) {
   if (existente) return existente.id;
 
   try {
-    const res = await fetch('http://localhost:3000/api/proveedores', {
+    const res = await fetch(API_URL + '/api/proveedores', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
       body: JSON.stringify({ nombre })
@@ -115,8 +115,8 @@ async function resolverProveedorId(nombreProveedor) {
 async function cargarProductos() {
   try {
     const [resP, resL] = await Promise.all([
-      fetch('http://localhost:3000/api/productos', { headers: { 'Authorization': `Bearer ${token}` } }),
-      fetch('http://localhost:3000/api/movimientos/lotes-stock', { headers: { 'Authorization': `Bearer ${token}` } })
+      fetch(API_URL + '/api/productos', { headers: { 'Authorization': `Bearer ${token}` } }),
+      fetch(API_URL + '/api/movimientos/lotes-stock', { headers: { 'Authorization': `Bearer ${token}` } })
     ]);
     const productos = await resP.json();
     todosLosLotes   = await resL.json();
@@ -242,7 +242,7 @@ async function cambiarTabSelector(tab) {
   if (tab === 'inactivos') {
     if (todosLosProductosInactivos.length === 0) {
       try {
-        const res = await fetch('http://localhost:3000/api/productos/inactivos/todos', {
+        const res = await fetch(API_URL + '/api/productos/inactivos/todos', {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         todosLosProductosInactivos = await res.json();
@@ -294,7 +294,7 @@ function renderListaSelector(lista, esInactivos) {
 async function reactivarProducto(id) {
   if (!confirm('¿Reactivar este producto?')) return;
   try {
-    const res = await fetch(`http://localhost:3000/api/productos/${id}/activar`, {
+    const res = await fetch(`${API_URL}/api/productos/${id}/activar`, {
       method: 'PATCH',
       headers: { 'Authorization': `Bearer ${token}` }
     });
@@ -375,7 +375,7 @@ async function actualizarProducto(id) {
   const proveedor_id = await resolverProveedorId(proveedorTexto);
 
   try {
-    const res = await fetch(`http://localhost:3000/api/productos/${id}`, {
+    const res = await fetch(`${API_URL}/api/productos/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
       body: JSON.stringify({ nombre, categoria_id, proveedor_id, unidad, stock_actual: stock, stock_minimo: minimo })
@@ -400,7 +400,7 @@ async function actualizarProducto(id) {
 async function eliminarProducto(id) {
   if (!confirm('¿Marcar este producto como inactivo? Vas a poder reactivarlo más adelante desde "Editar Producto → Inactivos".')) return;
   try {
-    const res = await fetch(`http://localhost:3000/api/productos/${id}`, {
+    const res = await fetch(`${API_URL}/api/productos/${id}`, {
       method: 'DELETE',
       headers: { 'Authorization': `Bearer ${token}` }
     });
@@ -435,7 +435,7 @@ async function guardarProducto() {
   const proveedor_id = await resolverProveedorId(proveedorTexto);
 
   try {
-    const res = await fetch('http://localhost:3000/api/productos', {
+    const res = await fetch(API_URL + '/api/productos', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
       body: JSON.stringify({ nombre, categoria_id, proveedor_id, unidad, stock_actual: stock, stock_minimo: minimo })
@@ -457,7 +457,7 @@ async function guardarProducto() {
 // ── VER LOTES DE UN PRODUCTO ─────────────────────────────────
 async function verLotes(productoId, nombreProducto) {
   try {
-    const res = await fetch(`http://localhost:3000/api/movimientos/lotes-stock/${productoId}`, {
+    const res = await fetch(`${API_URL}/api/movimientos/lotes-stock/${productoId}`, {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     const lotes = await res.json();
@@ -513,7 +513,7 @@ async function cargarLotesEnModal(productoId) {
   if (!seccion || !lista) return;
 
   try {
-    const res = await fetch(`http://localhost:3000/api/movimientos/lotes-stock/${productoId}`, {
+    const res = await fetch(`${API_URL}/api/movimientos/lotes-stock/${productoId}`, {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     const lotes = await res.json();
@@ -554,7 +554,7 @@ async function guardarLote(loteId, productoId) {
   if (nuevaCant === '' || parseFloat(nuevaCant) < 0) { alert('Ingresá una cantidad válida.'); return; }
 
   try {
-    const res = await fetch(`http://localhost:3000/api/movimientos/lote-stock/${loteId}`, {
+    const res = await fetch(`${API_URL}/api/movimientos/lote-stock/${loteId}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
       body: JSON.stringify({

@@ -93,13 +93,13 @@ async function actualizarBadgesAlertas() {
   try {
 
     const [resA, resP] = await Promise.all([
-      fetch('http://localhost:3000/api/alertas', {
+      fetch(API_URL + '/api/alertas', {
         headers: {
           'Authorization': `Bearer ${tokenSidebar}`
         }
       }),
 
-      fetch('http://localhost:3000/api/productos', {
+      fetch(API_URL + '/api/productos', {
         headers: {
           'Authorization': `Bearer ${tokenSidebar}`
         }

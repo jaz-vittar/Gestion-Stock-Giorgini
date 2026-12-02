@@ -7,7 +7,6 @@ const app = express();
 // ── MIDDLEWARES ──────────────────────────────────────────────
 app.use(cors());
 app.use(express.json());
-app.use(express.static('../')); // sirve el front desde la raíz del proyecto
 
 // ── RUTAS ────────────────────────────────────────────────────
 app.use('/api/auth',        require('./routes/auth'));

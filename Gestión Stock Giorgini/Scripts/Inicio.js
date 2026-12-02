@@ -5,7 +5,7 @@ if (!token) window.location.href = '../index.html';
 let todosLosProductos = [];
 
 async function cargarProductos() {
-  const res = await fetch('http://localhost:3000/api/productos', {
+  const res = await fetch(API_URL + '/api/productos', {
     headers: { 'Authorization': `Bearer ${token}` }
   });
   todosLosProductos = await res.json();
@@ -34,7 +34,7 @@ function actualizarTarjeta(p) {
 // ── DATOS DEL PRODUCTO (último lote + gráfico) ────────────────
 async function cargarDatosProducto(productoId, unidad) {
   try {
-    const res = await fetch('http://localhost:3000/api/movimientos/producto/' + productoId, {
+    const res = await fetch(API_URL + '/api/movimientos/producto/' + productoId, {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     const movs = await res.json();
@@ -232,7 +232,7 @@ function aplicarVisibilidadVista() {
 
 async function cargarMovimientos() {
   try {
-    const res = await fetch('http://localhost:3000/api/movimientos', {
+    const res = await fetch(API_URL + '/api/movimientos', {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     const movimientos = await res.json();
@@ -275,9 +275,9 @@ function soloFecha(valor) {
 
 async function mostrarPopupAlertas() {
   try {
-    const resA = await fetch('http://localhost:3000/api/alertas',  { headers: { 'Authorization': `Bearer ${token}` } });
-    const resP = await fetch('http://localhost:3000/api/productos', { headers: { 'Authorization': `Bearer ${token}` } });
-    const resL = await fetch('http://localhost:3000/api/movimientos/lotes-stock', { headers: { 'Authorization': `Bearer ${token}` } });
+    const resA = await fetch(API_URL + '/api/alertas',  { headers: { 'Authorization': `Bearer ${token}` } });
+    const resP = await fetch(API_URL + '/api/productos', { headers: { 'Authorization': `Bearer ${token}` } });
+    const resL = await fetch(API_URL + '/api/movimientos/lotes-stock', { headers: { 'Authorization': `Bearer ${token}` } });
     const alertas   = await resA.json();
     const productos = await resP.json();
     const lotes     = await resL.json();
