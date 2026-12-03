@@ -86,8 +86,10 @@
             <option value="semanal" selected>Semanal (últimas 4 semanas)</option>
             <option value="mensual">Mensual (últimos 6 meses)</option>
           </select>
-          <input type="date" id="filtro-desde" onchange="cargarReportes()" onkeydown="return false;" />
-          <input type="date" id="filtro-hasta" onchange="cargarReportes()" onkeydown="return false;" />
+          <label class="campo-fecha"><span>Desde</span>
+            <input type="date" id="filtro-desde" onchange="cargarReportes()" onkeydown="return false;" /></label>
+          <label class="campo-fecha"><span>Hasta</span>
+            <input type="date" id="filtro-hasta" onchange="cargarReportes()" onkeydown="return false;" /></label>
 
         </div>
 
@@ -262,6 +264,7 @@
   </div>
 
   <script src="../Scripts/config.js"></script>
+  <script src="../Scripts/TablasMovil.js"></script>
   <script src="../Scripts/Reportes.js"></script>
   <script src="../Scripts/Sidebar.js"></script>
 </body>

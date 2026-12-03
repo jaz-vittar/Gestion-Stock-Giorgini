@@ -349,3 +349,70 @@ select.filtro-select {
   margin-bottom: 14px;
   flex-wrap: wrap;
 }
+
+
+/* ====== HISTORIAL DE MOVIMIENTOS ====== */
+.hist-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.hist-icono {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.hist-info { flex: 1; }
+.hist-nombre { font-size: 13px; font-weight: 700; }
+.hist-detalle { font-size: 11px; color: var(--text-muted); }
+.hist-derecha { text-align: right; }
+.hist-cantidad { font-size: 13px; font-weight: 700; white-space: nowrap; }
+.hist-fecha { font-size: 11px; color: var(--text-muted); }
+
+/* Celulares: nombre y detalle a lo ancho; cantidad y fecha en un renglón abajo */
+@media (max-width: 600px) {
+  .hist-item {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    row-gap: 4px;
+  }
+
+  .hist-info {
+    flex: 1 1 0;
+  }
+
+  .hist-cant-inline {
+    display: none;
+  }
+
+  .hist-derecha {
+    flex: 1 1 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding-left: 42px;
+    text-align: left;
+  }
+
+  .hist-fecha {
+    text-align: right;
+  }
+}
+
+
+/* Celulares: Proveedor/Lote y las fechas, uno debajo del otro */
+@media (max-width: 600px) {
+  .grid-2-columnas-separado {
+    grid-template-columns: 1fr;
+  }
+}

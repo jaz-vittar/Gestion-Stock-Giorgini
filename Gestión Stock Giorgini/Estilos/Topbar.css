@@ -387,6 +387,32 @@ body {
 }
 
 
+/* ====== CAMPO DE FECHA CON ETIQUETA ====== */
+/* En el celular un campo de fecha vacío se ve en blanco: la etiqueta
+   ("Desde", "Hasta", "Fecha") deja claro qué es */
+.campo-fecha {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.campo-fecha > span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+
+/* ====== VENTANAS EMERGENTES ====== */
+/* Si el formulario es más alto que la pantalla, se scrollea dentro de la
+   ventana (así el botón Guardar/Actualizar siempre se puede alcanzar) */
+.modal-fondo [class*="modal-caja"] {
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+
 /* ====== RESPONSIVE ====== */
 @media (max-width: 1100px) {
   .metrics-row {
@@ -477,6 +503,21 @@ body {
   .table-wrapper {
     overflow-x: auto;
   }
+
+  .campo-fecha {
+    display: flex;
+    width: 100%;
+  }
+
+  .campo-fecha > span {
+    width: 50px;
+    flex-shrink: 0;
+  }
+
+  .filters-row .campo-fecha input {
+    flex: 1;
+    width: auto;
+  }
 }
 
 /* Celulares: encabezado en un solo renglón */
@@ -506,6 +547,97 @@ body {
 
   .topbar-right {
     gap: 8px;
+  }
+
+  /* En iPhone, un campo con letra menor a 16px hace zoom automático al
+     tocarlo y la pantalla queda agrandada */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Ventanas emergentes: margen con el borde y formularios en una columna */
+  .modal-fondo,
+  #popup-alertas {
+    padding: 12px !important;
+  }
+
+  .modal-fondo [class*="modal-caja"],
+  .modal-fondo .modal-descarga-caja,
+  #popup-alertas > div {
+    padding: 20px 16px !important;
+    max-height: calc(100vh - 24px) !important;
+    max-height: calc(100dvh - 24px) !important;
+    overflow-y: auto;
+  }
+
+  .modal-fondo .form-grid,
+  .content .form-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .modal-fondo .modal-titulo {
+    font-size: 16px;
+  }
+
+  /* Tablas anchas como tarjetas (ver Scripts/TablasMovil.js):
+     cada fila es un recuadro; el primer dato ocupa todo el ancho y el
+     resto va de a dos, con el nombre de la columna arriba */
+  .tabla-tarjetas thead {
+    display: none;
+  }
+
+  .tabla-tarjetas,
+  .tabla-tarjetas tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .tabla-tarjetas tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .tabla-tarjetas td {
+    display: block;
+    min-width: 0;
+    padding: 0 !important;
+    border: none !important;
+    text-align: left !important;
+    overflow-wrap: anywhere;
+  }
+
+  .tabla-tarjetas td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .tabla-tarjetas td:first-child {
+    grid-column: 1 / -1;
+    font-size: 14px;
+  }
+
+  .tabla-tarjetas td.celda-completa {
+    grid-column: 1 / -1;
+    text-align: center !important;
+  }
+
+  .tabla-tarjetas td.celda-completa::before {
+    display: none;
   }
 
   /* Del chip de usuario queda solo el logo y la flechita */

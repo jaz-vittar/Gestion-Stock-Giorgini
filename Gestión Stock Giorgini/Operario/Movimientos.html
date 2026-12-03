@@ -177,7 +177,8 @@
                 <option value="entrada">Entradas</option>
                 <option value="salida">Salidas</option>
               </select>
-              <input type="date" id="filtro-fecha" onchange="cargarHistorial()" onkeydown="return false;" />
+              <label class="campo-fecha"><span>Fecha</span>
+                <input type="date" id="filtro-fecha" onchange="cargarHistorial()" onkeydown="return false;" /></label>
             </div>
             <div id="historial-lista">
               <div class="texto-cargando">Cargando historial...</div>
@@ -194,6 +195,7 @@
   </div>
 
   <script src="../Scripts/config.js"></script>
+  <script src="../Scripts/TablasMovil.js"></script>
   <script src="../Scripts/Movimientos.js"></script>
   <script src="../Scripts/Sidebar.js"></script>
 </body>

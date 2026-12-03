@@ -259,3 +259,69 @@
   color: var(--text-muted);
   padding: 12px;
 }
+
+
+/* ====== CELULARES ====== */
+@media (max-width: 768px) {
+  /* Salidas recientes debajo de Entradas recientes */
+  .bottom-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Botones de vista en una sola fila, mismo ancho */
+  .combo-bar .toggle-group {
+    flex-wrap: nowrap;
+  }
+
+  .toggle-btn {
+    flex: 1 1 0;
+    padding: 7px 6px;
+  }
+
+  /* Tarjetas del producto: una debajo de la otra */
+  .product-card {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .pcard {
+    padding: 14px 16px;
+  }
+
+  .pcard-value {
+    font-size: 24px;
+  }
+
+  /* Gráfico: título y leyenda no se pisan; se muestra un día por medio */
+  .chart-encabezado {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .fechas-grafico {
+    padding: 0 8px;
+  }
+
+  .fechas-grafico span:nth-child(even) {
+    visibility: hidden;
+  }
+
+  /* Movimientos recientes: la fecha va abajo del detalle */
+  .mov-item {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    row-gap: 2px;
+  }
+
+  .mov-info {
+    flex: 1 1 0;
+  }
+
+  .mov-date {
+    flex: 1 1 100%;
+    padding-left: 40px;
+  }
+}

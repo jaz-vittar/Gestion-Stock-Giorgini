@@ -242,15 +242,15 @@ function renderHistorial(lista) {
     const fechaStr  = `${String(fecha.getDate()).padStart(2,'0')}/${String(fecha.getMonth()+1).padStart(2,'0')}/${fecha.getFullYear()} ${String(fecha.getHours()).padStart(2,'0')}:${String(fecha.getMinutes()).padStart(2,'0')}`;
 
     return `
-      <div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--border);">
-        <div class="mov-icon-circle" style="background:${bgIcono}; color:${color}; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">${icono}</div>
-        <div style="flex:1;">
-          <div style="font-size:13px; font-weight:700;">${m.producto_nombre} — ${m.cantidad} ${m.unidad}</div>
-          <div style="font-size:11px; color:var(--text-muted);">${m.motivo || ''}${m.proveedor_nombre ? ' · ' + m.proveedor_nombre : ''}${m.lote ? ' · Lote ' + m.lote : ''}${m.operario_nombre ? ' · Op: ' + m.operario_nombre : ''}${m.observaciones ? ' · ' + m.observaciones : ''}</div>
+      <div class="hist-item">
+        <div class="mov-icon-circle hist-icono" style="background:${bgIcono}; color:${color};">${icono}</div>
+        <div class="hist-info">
+          <div class="hist-nombre">${m.producto_nombre}<span class="hist-cant-inline"> — ${m.cantidad} ${m.unidad}</span></div>
+          <div class="hist-detalle">${m.motivo || ''}${m.proveedor_nombre ? ' · ' + m.proveedor_nombre : ''}${m.lote ? ' · Lote ' + m.lote : ''}${m.operario_nombre ? ' · Op: ' + m.operario_nombre : ''}${m.observaciones ? ' · ' + m.observaciones : ''}</div>
         </div>
-        <div style="text-align:right;">
-          <div style="font-size:13px; font-weight:700; color:${color};">${signo}${m.cantidad} ${m.unidad}</div>
-          <div style="font-size:11px; color:var(--text-muted);">${fechaStr} · ${m.usuario_nombre || '—'}</div>
+        <div class="hist-derecha">
+          <div class="hist-cantidad" style="color:${color};">${signo}${m.cantidad} ${m.unidad}</div>
+          <div class="hist-fecha">${fechaStr} · ${m.usuario_nombre || '—'}</div>
         </div>
       </div>
     `;

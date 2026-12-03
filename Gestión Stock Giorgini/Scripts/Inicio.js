@@ -147,9 +147,11 @@ function renderGrafico(movs, unidad) {
   const labelTope  = document.getElementById('grid-label-tope');
   const labelMedio = document.getElementById('grid-label-medio');
   const labelBajo  = document.getElementById('grid-label-bajo');
-  if (labelTope)  labelTope.textContent  = Math.round(maxValor) + unidad;
-  if (labelMedio) labelMedio.textContent = Math.round(maxValor * 2 / 3) + unidad;
-  if (labelBajo)  labelBajo.textContent  = Math.round(maxValor / 3) + unidad;
+  // Con valores chicos, redondear a enteros repite números (1, 1, 0): se usa un decimal
+  const etiquetaEscala = v => (maxValor < 3 ? v.toFixed(1) : Math.round(v)) + ' ' + unidad;
+  if (labelTope)  labelTope.textContent  = etiquetaEscala(maxValor);
+  if (labelMedio) labelMedio.textContent = etiquetaEscala(maxValor * 2 / 3);
+  if (labelBajo)  labelBajo.textContent  = etiquetaEscala(maxValor / 3);
 
   // Etiquetas de los días (fechas reales de los últimos 14 días)
   const contFechas = document.getElementById('fechas-grafico');
@@ -162,7 +164,31 @@ function renderGrafico(movs, unidad) {
 
   // Respetar el toggle de vista (ambos / solo entradas / solo salidas) activo
   aplicarVisibilidadVista();
+  corregirProporcionGrafico();
 }
+
+// El gráfico se dibuja en un lienzo de 700 de ancho que se estira o aplasta
+// al ancho de la pantalla; en el celular eso deforma los textos y los puntos.
+// Se compensa escalándolos al revés, solo en horizontal.
+function corregirProporcionGrafico() {
+  const svg = document.querySelector('.line-chart');
+  if (!svg || !svg.clientWidth) return;
+  const vb = svg.viewBox.baseVal;
+  const escalaX = svg.clientWidth / vb.width;
+  const escalaY = svg.clientHeight / vb.height;
+  const factor = escalaY / escalaX;
+
+  svg.querySelectorAll('text').forEach(t => {
+    const x = t.getAttribute('x');
+    t.setAttribute('transform', `translate(${x} 0) scale(${factor} 1) translate(${-x} 0)`);
+  });
+  svg.querySelectorAll('circle').forEach(c => {
+    const cx = c.getAttribute('cx');
+    c.setAttribute('transform', `translate(${cx} 0) scale(${factor} 1) translate(${-cx} 0)`);
+  });
+}
+
+window.addEventListener('resize', corregirProporcionGrafico);
 
 function actualizarProducto() {
   const select = document.getElementById('producto-select');
