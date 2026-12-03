@@ -268,3 +268,25 @@
   padding: 8px;
   text-decoration: underline;
 }
+
+
+/* Celulares: las 3 tarjetas de resumen con el contenido apilado y centrado */
+@media (max-width: 600px) {
+  .resumen-grid {
+    gap: 8px;
+  }
+
+  .resumen-grid .card {
+    padding: 12px 6px;
+  }
+
+  .resumen-card-contenido {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .resumen-icono {
+    font-size: 22px;
+  }
+}

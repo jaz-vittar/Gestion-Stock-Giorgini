@@ -248,3 +248,11 @@ textarea { resize: vertical; min-height: 75px; }
   font-size: 20px;
   cursor: pointer;
 }
+
+
+/* Celulares: métricas en 2 columnas */
+@media (max-width: 600px) {
+  .metricas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

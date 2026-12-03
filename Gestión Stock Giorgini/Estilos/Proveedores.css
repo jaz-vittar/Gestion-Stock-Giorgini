@@ -221,3 +221,17 @@ textarea { resize: vertical; min-height: 75px; }
   display: none;
   margin-right: auto;
 }
+
+
+/* Tablet: 2 columnas de proveedores; celular: 1 */
+@media (max-width: 900px) {
+  .prov-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .prov-grid {
+    grid-template-columns: 1fr;
+  }
+}
