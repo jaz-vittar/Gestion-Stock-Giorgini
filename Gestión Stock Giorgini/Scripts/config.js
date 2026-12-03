@@ -3,7 +3,7 @@
 // En cualquier otro lugar (Netlify, hosting del encargado) usa API_PRODUCCION.
 // Para cambiar de servidor, modificá solo API_PRODUCCION.
 
-const API_PRODUCCION = 'https://CAMBIAR-POR-URL-DE-RAILWAY.up.railway.app';
+const API_PRODUCCION = 'https://giorginni-stock.up.railway.app';
 
 const esLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
 const API_URL = esLocal ? 'http://localhost:3000' : API_PRODUCCION;
